@@ -1,0 +1,647 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ALISA CASINO</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;background:radial-gradient(1200px 700px at 50% 0%,#1d5138,#0b241a 60%,#061410);color:#eee;font-family:'Segoe UI',Arial,sans-serif;user-select:none}
+header{display:flex;align-items:center;gap:12px;padding:12px 20px;background:rgba(0,0,0,.4);border-bottom:2px solid #c9a227;flex-wrap:wrap;position:sticky;top:0;z-index:50;backdrop-filter:blur(6px)}
+.logo{font-weight:800;letter-spacing:2px;color:#c9a227;font-size:20px;text-shadow:0 0 12px #c9a22788}
+.chip{background:#0007;border:1px solid #c9a22755;padding:6px 12px;border-radius:20px;font-size:14px}
+.sp{flex:1}
+main{max-width:960px;margin:0 auto;padding:18px}
+h1,h2{color:#c9a227;letter-spacing:3px;text-align:center}
+.sub{text-align:center;color:#9db;margin-bottom:18px}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px}
+.gcard{background:linear-gradient(160deg,#14352a 0%,#0a241a 100%);border:1px solid #c9a22766;border-radius:14px;padding:16px;cursor:pointer;transition:.2s;box-shadow:0 4px 14px #0006}
+.gcard:hover{transform:translateY(-4px);border-color:#c9a227;box-shadow:0 10px 28px #000a,0 0 24px #c9a22722}
+.gcard .ic{font-size:38px}
+.gcard h3{color:#c9a227;margin:8px 0 4px;font-size:17px}
+.gcard p{margin:0;color:#bcc;font-size:13px}
+.btn{background:linear-gradient(#d7ad33,#9a7b12);color:#1b1200;border:none;border-radius:8px;padding:10px 16px;font-weight:700;cursor:pointer;font-size:15px;margin:4px;box-shadow:0 2px 8px #0006}
+.btn:hover{filter:brightness(1.12)}
+.btn:disabled{opacity:.4;cursor:default}
+.btn.alt{background:#2a4d3a;color:#dfe}
+.btn.dang{background:#5c2020;color:#fdd}
+.bets{display:flex;gap:8px;margin:10px 0;flex-wrap:wrap}
+.betb{background:#123024;border:1px solid #c9a22766;color:#eee;border-radius:8px;padding:8px 14px;cursor:pointer}
+.betb.on{background:#c9a227;color:#1b1200;font-weight:700}
+.panel{background:linear-gradient(180deg,#0f2b20,#0c231a);border:1px solid #c9a22744;border-radius:14px;padding:16px;margin:14px 0;box-shadow:inset 0 0 40px #0004,0 6px 18px #0006}
+.muted{color:#9ab5a5;font-size:13px}
+input[type=number],input[type=text]{background:#0a1f16;border:1px solid #c9a22766;color:#eee;border-radius:8px;padding:9px 12px;font-size:15px;width:180px}
+input:focus{outline:1px solid #c9a227}
+select{background:#0a1f16;border:1px solid #c9a22766;color:#eee;border-radius:8px;padding:9px 10px;font-size:14px}
+.slotwin{font-size:52px;letter-spacing:14px;text-align:center;padding:22px;background:#0006;border-radius:12px;min-height:110px}
+.dice{font-size:70px;text-align:center;padding:8px}
+.pcard{display:inline-block;width:54px;height:76px;background:#fff;color:#111;border-radius:6px;margin:4px;text-align:center;font-weight:700;font-size:19px;cursor:pointer;box-shadow:0 2px 6px #0007;vertical-align:middle;transition:.15s;padding-top:8px}
+.pcard.red{color:#c00}
+.pcard.held{outline:3px solid #c9a227;transform:translateY(-8px)}
+.pcard.back{background:linear-gradient(135deg,#7a1f1f,#3a0d0d)}
+#log{min-height:22px;color:#ffe9a8;margin-top:8px}
+table.pay td{padding:3px 10px;font-size:13px}
+.histchip{display:inline-block;width:30px;padding:4px 0;border-radius:6px;margin:2px;font-weight:700;text-align:center;font-size:13px}
+.red{background:#b3232a}.black{background:#15151a}.green{background:#0b7}
+.avat{width:34px;height:34px;border-radius:50%;background:linear-gradient(#c9a227,#7a6210);color:#1b1200;font-weight:800;display:flex;align-items:center;justify-content:center}
+.casecard{text-align:center}
+.casecard .big{font-size:60px;filter:drop-shadow(0 0 14px #c9a22766)}
+.tapeBox{position:relative;height:150px;overflow:hidden;border:1px solid #c9a22766;border-radius:10px;background:#0007;margin:14px 0}
+.tape{position:absolute;top:10px;left:0;display:flex;gap:4px;will-change:transform}
+.cellT{width:120px;height:130px;background:linear-gradient(#1e4634,#0d241a);border:1px solid #c9a22755;border-radius:10px;display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:40px;flex:none}
+.cellT small{font-size:12px;color:#ffe9a8;margin-top:4px}
+.marker{position:absolute;left:50%;top:0;bottom:0;width:3px;margin-left:-1px;background:#ffe27a;box-shadow:0 0 14px 4px #c9a22788;z-index:3}
+.shadeL{position:absolute;left:0;top:0;bottom:0;width:60px;background:linear-gradient(90deg,#061410,transparent);z-index:2}
+.shadeR{position:absolute;right:0;top:0;bottom:0;width:60px;background:linear-gradient(270deg,#061410,transparent);z-index:2}
+.coinWrap{position:relative;height:280px;display:flex;align-items:center;justify-content:center;overflow:hidden}
+.coin{width:190px;height:190px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#ffe27a,#c9961f 55%,#8a6410);display:flex;align-items:center;justify-content:center;font-size:70px;cursor:pointer;box-shadow:0 0 0 8px #c9a22744,0 10px 30px #000a, inset 0 -10px 24px #0005;transition:.08s}
+.coin:active{transform:scale(.93)}
+.fly{position:absolute;font-weight:800;color:#ffe27a;text-shadow:0 0 10px #c9a227;pointer-events:none;animation:flyUp .8s ease-out forwards;font-size:20px}
+@keyframes flyUp{from{opacity:1;transform:translateY(0)}to{opacity:0;transform:translateY(-70px)}}
+.gcode{font-family:monospace;background:#061410;border:1px dashed #c9a227;border-radius:10px;padding:14px 10px;font-size:15px;word-break:break-all;color:#ffe27a;text-align:center}
+.tab{display:inline-block;padding:9px 18px;border-radius:8px 8px 0 0;cursor:pointer;background:#0a1f16;border:1px solid #c9a22744;border-bottom:none;color:#9ab5a5;margin-right:4px}
+.tab.on{color:#ffe27a;background:#14352a;font-weight:700}
+.itemrow{display:flex;align-items:center;gap:10px;background:#0a1f16;border:1px solid #c9a22744;border-radius:10px;padding:10px 12px;margin:6px 0}
+.inv{font-size:16px}
+</style>
+</head>
+<body>
+<header id="hdr" style="display:none">
+ <span class="logo">♠ ALISA CASINO ♦</span>
+ <span class="chip">💰 <b id="hChips"></b></span>
+ <span class="chip">💵 $<b id="hUsd"></b></span>
+ <span class="chip">🏆 <b id="hRec"></b></span>
+ <span class="sp"></span>
+ <span class="avat" id="hAvat">?</span>
+ <span id="hNick" style="font-weight:600"></span>
+ <button class="btn alt" onclick="goLobby()">🏠 Лобби</button>
+ <button class="btn dang" onclick="logout()">Выйти</button>
+</header>
+<main>
+ <div id="loginScr" class="panel" style="max-width:440px;margin:60px auto;display:none;text-align:center">
+  <h2>Вход в клуб</h2>
+  <div class="sub">Придумайте ник — он сохранится на этом устройстве</div>
+  <div style="font-size:56px">🎰</div>
+  <input type="text" id="nickIn" placeholder="Ваш ник" maxlength="16" style="width:220px;text-align:center">
+  <br><br>
+  <button class="btn" onclick="doLogin()">Войти в клуб</button>
+ </div>
+ <div id="lobby" style="display:none">
+  <h1>ALISA CASINO</h1>
+  <div class="sub">Выберите игру — удача любит смелых</div>
+  <div class="cards" id="cards"></div>
+ </div>
+ <div id="view" style="display:none"></div>
+</main>
+<script>
+const $=id=>document.getElementById(id);
+let S={name:'',bal:1000,usd:0,rec:0,power:1,auto:0,items:[],gOut:[],gIn:[],redeemed:[]};
+function load(){try{S=Object.assign(S,JSON.parse(localStorage.acSave||'{}'))}catch(e){}}
+function save(){localStorage.acSave=JSON.stringify(S);renderHeader()}
+const fmt=n=>Math.floor(n).toLocaleString('ru-RU');
+function renderHeader(){
+ if(!S.name){$('hdr').style.display='none';$('loginScr').style.display='block';$('lobby').style.display='none';$('view').style.display='none';return}
+ $('hdr').style.display='flex';$('loginScr').style.display='none';
+ $('hChips').textContent=fmt(S.bal);$('hUsd').textContent=fmt(S.usd);$('hRec').textContent=fmt(S.rec);
+ $('hNick').textContent=S.name;$('hAvat').textContent=S.name[0].toUpperCase();
+}
+function doLogin(){let n=$('nickIn').value.trim();if(!n){$('nickIn').style.borderColor='#d44';return}
+ S.name=n;save();buildLobby();goLobby();}
+function logout(){S.name='';save();renderHeader()}
+function buildLobby(){
+ $('cards').innerHTML=LOBBY.map(c=>`<div class="gcard" onclick="go('${c.n}')"><div class="ic">${c.ic}</div><h3>${c.t}</h3><p>${c.d}</p></div>`).join('');
+}
+const LOBBY=[
+ {n:'slots',ic:'🎰',t:'Однорукий бандит',d:'Три барабана. 7️⃣7️⃣7️⃣ — джекпот x50'},
+ {n:'roul',ic:'🎡',t:'Рулетка',d:'Красное, чёрное или зеро x14'},
+ {n:'black',ic:'🃏',t:'Блэкджек',d:'Набери 21 и обыграй дилера'},
+ {n:'dice',ic:'🎲',t:'Кости',d:'Больше, меньше или ровно 7'},
+ {n:'poker',ic:'🂡',t:'Видео-покер',d:'Собери комбинацию из 5 карт'},
+ {n:'stock',ic:'📈',t:'Биржа',d:'Покупай дешево, продавай дорого'},
+ {n:'clicker',ic:'🖱️',t:'Кликер',d:'Кликай монету и качай доход'},
+ {n:'cases',ic:'🎁',t:'Кейсы',d:'Бронза, серебро, золото и МЕЧЕЧИНЫ'},
+ {n:'exchange',ic:'💱',t:'Обменник',d:'1 фишка = $100'},
+ {n:'gifts',ic:'🎁',t:'Подарки',d:'Подарите другу фишки, доллары или предметы'},
+];
+function goLobby(){if(ST.timer)clearInterval(ST.timer);$('view').style.display='none';$('lobby').style.display='block';save()}
+function go(n){if(ST.timer)clearInterval(ST.timer);$('lobby').style.display='none';$('view').style.display='block';VIEW[n]()}
+
+// ---------- ставки ----------
+const BETS=[10,25,50,100];let betIdx=1;
+function betBar(){return BETS.map((b,i)=>`<button class="betb ${i===betIdx?'on':''}" onclick="setBet(${i})">${b}</button>`).join('')}
+function setBet(i){betIdx=i;document.querySelectorAll('.betb').forEach((b,j)=>b.classList.toggle('on',j===i))}
+function canBet(){if(S.bal<BETS[betIdx]){log('Недостаточно фишек — снизьте ставку');return false}return true}
+function win(n){S.bal+=n;if(S.bal>S.rec)S.rec=S.bal;save()}
+function log(m){const l=$('log');if(l)l.textContent=m}
+
+// ---------- слоты ----------
+const SYM=[['🍒',10],['💎',20],['🔔',8],['🍋',6],['⭐',15],['7️⃣',50]];
+let SL={spinning:false};
+function pickSym(){let t=0;SYM.forEach(s=>t+=s[1]);let r=Math.random()*t;
+ for(const[s,p]of SYM){r-=p;if(r<0)return s}return SYM[0][0]}
+function openSlots(){
+ G.innerHTML=`<div class="panel"><div class="slotwin"><span id="r0">🍒</span><span id="r1">🔔</span><span id="r2">🍋</span></div>
+ <div class="bets" style="justify-content:center">${betBar()}</div>
+ <button class="btn" onclick="spinSlots()">🎰 Крутить</button>
+ <div id="log"></div></div>
+ <div class="panel muted">Три 7️⃣ — x50 · 💎💎💎 — x20 · ⭐⭐⭐ — x15 · 🍒🍒🍒 — x10 · 🔔🔔🔔 — x8 · 🍋🍋🍋 — x6 · пара — x2</div>`;
+}
+function spinSlots(){
+ if(SL.spinning||!canBet())return;SL.spinning=true;S.bal-=BETS[betIdx];save();
+ const r=[0,1,2].map(i=>$('r'+i));
+ SL.iv=setInterval(()=>r.forEach(e=>e.textContent=pickSym()),70);
+ setTimeout(()=>{clearInterval(SL.iv);SL.spinning=false;
+  const res=[pickSym(),pickSym(),pickSym()];r.forEach((e,i)=>e.textContent=res[i]);
+  let w=0;
+  if(res[0]===res[1]&&res[1]===res[2])w=BETS[betIdx]*SYM.find(s=>s[0]===res[0])[1];
+  else if(res[0]===res[1]||res[1]===res[2]||res[0]===res[2])w=BETS[betIdx]*2;
+  if(w){win(w);log(`🎉 Выигрыш +${fmt(w)} фишек!`)}else log('Мимо. Ещё раз?');
+ },1100);
+}
+
+// ---------- рулетка ----------
+const REDS=new Set([1,3,5,7,9,12,14,16,18,19,21,23,25,27,30,32,34,36]);
+let R={hist:[],spinning:false};
+function openR(){
+ R.spinning=false;R.ang=0;
+ G.innerHTML=`<div class="panel" style="text-align:center">
+ <canvas id="rw" width="320" height="320"></canvas>
+ <div id="rres" class="muted">Сделайте ставку и крутите колесо</div>
+ <div class="bets" style="justify-content:center">${betBar()}</div>
+ <button class="btn" onclick="spinR('red')">🔴 Красное x2</button>
+ <button class="btn" onclick="spinR('black')">⚫ Чёрное x2</button>
+ <button class="btn" onclick="spinR('zero')">🟢 Зеро x14</button>
+ <div id="rhist" class="muted"></div></div>`;
+ drawWheel(0);rh();
+}
+function rh(){$('rhist').innerHTML='История: '+R.hist.slice(-12).map(n=>
+ `<span class="histchip ${n===0?'green':REDS.has(n)?'red':'black'}">${n}</span>`).join('')}
+function drawWheel(a){
+ const c=$('rw');if(!c)return;const x=c.getContext('2d');
+ const cx=160,cy=160,rad=140,st=2*Math.PI/37;
+ x.clearRect(0,0,320,320);
+ for(let i=0;i<37;i++){
+  x.beginPath();x.moveTo(cx,cy);
+  x.arc(cx,cy,rad,a+i*st-st/2,a+i*st+st/2);x.closePath();
+  x.fillStyle=i===0?'#0b7':(REDS.has(i)?'#b3232a':'#15151a');
+  x.fill();x.strokeStyle='#c9a227';x.stroke();
+  x.save();x.translate(cx,cy);x.rotate(a+i*st);
+  x.fillStyle='#fff';x.font='bold 12px Arial';x.textAlign='center';
+  x.fillText(i,rad-14,4);x.restore();
+ }
+ x.beginPath();x.arc(cx,cy,28,0,7);x.fillStyle='#c9a227';x.fill();
+ x.beginPath();x.moveTo(cx-10,4);x.lineTo(cx+10,4);x.lineTo(cx,26);x.closePath();x.fill();
+}
+function spinR(ch){
+ if(R.spinning||!canBet())return;
+ R.spinning=true;R.choice=ch;S.bal-=BETS[betIdx];save();
+ R.idx=Math.floor(Math.random()*37);
+ R.start=R.ang%(2*Math.PI);R.end=2*Math.PI*5-R.idx*(2*Math.PI/37);
+ R.t0=performance.now();requestAnimationFrame(rAnim);
+}
+function rAnim(t){
+ const p=Math.min(1,(t-R.t0)/4000),e=1-Math.pow(1-p,3);
+ R.ang=R.start+(R.end-R.start)*e;drawWheel(R.ang);
+ if(p<1){requestAnimationFrame(rAnim);return}
+ R.spinning=false;const n=R.idx;
+ const res=n===0?'zero':(REDS.has(n)?'red':'black');
+ let m=`Выпало ${n} — ${res==='zero'?'зеро':res==='red'?'красное':'чёрное'}. `;
+ if(res===R.choice){const w=BETS[betIdx]*(R.choice==='zero'?14:2);win(w);m+=`Выигрыш +${fmt(w)}! 🎉`}
+ else m+='Увы, мимо.';
+ $('rres').textContent=m;R.hist.push(n);rh();
+}
+
+// ---------- блэкджек ----------
+let BJ={};
+function newDeck(){const d=[];for(const s of '♠♥♦♣')for(let r=2;r<=14;r++)d.push({r,s});
+ for(let i=d.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[d[i],d[j]]=[d[j],d[i]]}return d}
+const RN=r=>r===14?'A':r===13?'K':r===12?'Q':r===11?'J':r;
+function val(h){let v=0,a=0;for(const c of h){if(c.r===14){v+=11;a++}else v+=Math.min(c.r,10)}
+ while(v>21&&a>0){v-=10;a--}return v}
+function cardHTML(c,h){
+ if(h)return `<div class="pcard back">🂠</div>`;
+ return `<div class="pcard ${c.s==='♥'||c.s==='♦'?'red':''}">${RN(c.r)}<br>${c.s}</div>`;
+}
+function openBJ(){
+ BJ.live=false;
+ G.innerHTML=`<div class="panel" style="text-align:center">
+ <div class="muted">Дилер: <span id="dScore"></span></div><div id="dCards"></div>
+ <div class="muted">Вы: <span id="pScore"></span></div><div id="pCards"></div>
+ <div id="bjRes" class="muted"></div>
+ <div class="bets" style="justify-content:center">${betBar()}</div>
+ <div id="bjBtns"></div><div id="log"></div></div>`;
+ renderBJ();
+}
+function renderBJ(){
+ $('dCards').innerHTML=BJ.d?BJ.d.map((c,i)=>cardHTML(c,BJ.live&&i===1)).join(''):'';
+ $('pCards').innerHTML=BJ.p?BJ.p.map(c=>cardHTML(c)).join(''):'';
+ $('dScore').textContent=BJ.d?(BJ.live?'?':val(BJ.d)):'';
+ $('pScore').textContent=BJ.p?val(BJ.p):'';
+ $('bjBtns').innerHTML=BJ.live
+  ?`<button class="btn" onclick="bjHit()">Ещё</button><button class="btn alt" onclick="bjStand()">Хватит</button>`
+  :`<button class="btn" onclick="bjDeal()">🃏 Раздать</button>`;
+}
+function bjDeal(){
+ if(!canBet())return;S.bal-=BETS[betIdx];save();
+ const d=newDeck();BJ.p=[d.pop(),d.pop()];BJ.d=[d.pop(),d.pop()];BJ.deck=d;BJ.live=true;
+ $('bjRes').textContent='';
+ if(val(BJ.p)===21)bjStand();else renderBJ();
+}
+function bjHit(){
+ BJ.p.push(BJ.deck.pop());
+ if(val(BJ.p)>21){BJ.live=false;endBJ('Перебор! Вы проиграли ставку.')}
+ else if(val(BJ.p)===21)bjStand();else renderBJ();
+}
+function bjStand(){
+ BJ.live=false;
+ while(val(BJ.d)<17)BJ.d.push(BJ.deck.pop());
+ const p=val(BJ.p),dv=val(BJ.d),b=BETS[betIdx];
+ const nat=p===21&&BJ.p.length===2,dn=dv===21&&BJ.d.length===2;
+ if(p>21)endBJ('Перебор!');
+ else if(dv>21){win(b*2);endBJ(`У дилера перебор — вы выиграли ${fmt(b*2)}! 🎉`)}
+ else if(nat&&!dn){win(Math.round(b*2.5));endBJ(`БЛЭКДЖЕК! Выигрыш ${fmt(Math.round(b*2.5))}! 🎉`)}
+ else if((nat&&dn)||p===dv){win(b);endBJ('Ничья — ставка возвращена.')}
+ else if(p>dv){win(b*2);endBJ(`Вы выиграли ${fmt(b*2)}! 🎉`)}
+ else endBJ('Дилер сильнее — ставка проиграна.');
+}
+function endBJ(m){$('bjRes').textContent=m;renderBJ()}
+
+// ---------- кости ----------
+let D={};
+function openDice(){
+ D.spinning=false;
+ G.innerHTML=`<div class="panel" style="text-align:center">
+ <div class="dice"><span id="d1">🎲</span> <span id="d2">🎲</span></div>
+ <div id="dres" class="muted">Сумма двух кубиков: больше 7, меньше 7 или ровно 7</div>
+ <div class="bets" style="justify-content:center">${betBar()}</div>
+ <button class="btn" onclick="rollDice(1)">⬆ Больше 7 — x1.9</button>
+ <button class="btn" onclick="rollDice(2)">⬇ Меньше 7 — x1.9</button>
+ <button class="btn" onclick="rollDice(3)">🎯 Ровно 7 — x5</button>
+ <div id="log"></div></div>`;
+}
+function rollDice(t){
+ if(D.spinning||!canBet())return;D.spinning=true;S.bal-=BETS[betIdx];save();
+ const e1=$('d1'),e2=$('d2');
+ D.iv=setInterval(()=>{e1.textContent='⚀⚁⚂⚃⚄⚅'[Math.floor(Math.random()*6)];
+  e2.textContent='⚀⚁⚂⚃⚄⚅'[Math.floor(Math.random()*6)]},80);
+ setTimeout(()=>{clearInterval(D.iv);D.spinning=false;
+  const a=1+Math.floor(Math.random()*6),b=1+Math.floor(Math.random()*6),s=a+b;
+  e1.textContent='⚀⚁⚂⚃⚄⚅'[a-1];e2.textContent='⚀⚁⚂⚃⚄⚅'[b-1];
+  const ok=(t===1&&s>7)||(t===2&&s<7)||(t===3&&s===7);
+  const w=ok?Math.round(BETS[betIdx]*(t===3?5:1.9)):0;
+  if(w){win(w);$('dres').textContent=`Выпало ${s} — выигрыш +${fmt(w)}! 🎉`}
+  else $('dres').textContent=`Выпало ${s} — мимо.`;
+ },900);
+}
+
+// ---------- покер ----------
+let PK={};
+function openPK(){
+ PK.stage=0;
+ G.innerHTML=`<div class="panel" style="text-align:center">
+ <div id="pkCards"></div>
+ <div class="bets" style="justify-content:center">${betBar()}</div>
+ <button class="btn" id="pkBtn" onclick="pkAct()">🂡 Раздать</button>
+ <div id="pkRes" class="muted">Раздайте карты. Клик по карте — оставить её, остальные поменяются.</div>
+ <div id="log"></div></div>
+ <div class="panel"><b style="color:#c9a227">Выплаты (умножение ставки)</b>
+ <table class="pay" style="width:100%">
+ <tr><td>Пара J+</td><td>x1</td><td>Две пары</td><td>x2</td></tr>
+ <tr><td>Тройка</td><td>x3</td><td>Стрит</td><td>x4</td></tr>
+ <tr><td>Флеш</td><td>x6</td><td>Фулл-хаус</td><td>x9</td></tr>
+ <tr><td>Каре</td><td>x25</td><td>Стрит-флеш</td><td>x50</td></tr>
+ <tr><td>Роял-флеш</td><td>x250 🏆</td><td></td><td></td></tr>
+ </table></div>`;
+}
+function pkRender(){
+ $('pkCards').innerHTML=PK.h?PK.h.map((c,i)=>{
+  return `<div class="pcard ${c.s==='♥'||c.s==='♦'?'red':''} ${PK.stage===1&&PK.held[i]?'held':''}" onclick="pkHold(${i})">${RN(c.r)}<br>${c.s}</div>`;
+ }).join(''):'';
+ $('pkBtn').textContent=PK.stage===1?'♻ Поменять':'🂡 Раздать';
+}
+function pkAct(){
+ if(PK.stage===0){
+  if(!canBet())return;S.bal-=BETS[betIdx];save();
+  PK.deck=newDeck();PK.h=[0,1,2,3,4].map(()=>PK.deck.pop());PK.held=[0,0,0,0,0];PK.stage=1;
+  $('pkRes').textContent='Выберите карты, которые оставить';pkRender();
+ }else{
+  PK.h=PK.h.map((c,i)=>PK.held[i]?c:PK.deck.pop());
+  const[mult,name]=evalHand(PK.h);
+  const w=BETS[betIdx]*mult;
+  if(w){win(w);$('pkRes').textContent=`${name} — выигрыш +${fmt(w)}! 🎉`}
+  else $('pkRes').textContent=`${name}. Ставка проиграна.`;
+  PK.stage=0;pkRender();
+ }
+}
+function pkHold(i){if(PK.stage===1){PK.held[i]=PK.held[i]?0:1;pkRender()}}
+function evalHand(h){
+ const cnt={};h.forEach(c=>cnt[c.r]=(cnt[c.r]||0)+1);
+ const vs=Object.values(cnt).sort((a,b)=>b-a);
+ const flush=new Set(h.map(c=>c.s)).size===1;
+ const rs=h.map(c=>c.r).sort((a,b)=>a-b);
+ let straight=false,royal=false;
+ if(new Set(rs).size===5){
+  if(rs[4]-rs[0]===4)straight=true;
+  if(rs.join()==='10,11,12,13,14')royal=true;
+ }
+ if(royal&&flush)return[250,'Роял-флеш!'];
+ if(straight&&flush)return[50,'Стрит-флеш!'];
+ if(vs[0]===4)return[25,'Каре!'];
+ if(vs[0]===3&&vs[1]===2)return[9,'Фулл-хаус!'];
+ if(flush)return[6,'Флеш!'];
+ if(straight)return[4,'Стрит!'];
+ if(vs[0]===3)return[3,'Тройка'];
+ if(vs.filter(v=>v===2).length===2)return[2,'Две пары'];
+ if(vs[0]===2){const pr=Object.keys(cnt).find(r=>cnt[r]===2);if(+pr>=11)return[1,'Пара J+']}
+ return[0,'Нет комбинации'];
+}
+
+// ---------- биржа ----------
+let ST={};
+function openST(){
+ if(!ST.price){ST.price=100;ST.shares=0;ST.inv=0;
+  ST.hist=Array.from({length:60},(_,i)=>100+Math.sin(i/6)*10+(Math.random()-0.5)*4);}
+ G.innerHTML=`<div class="panel">
+ <h3 style="color:#c9a227;margin:0 0 6px">📈 Биржа «Золотой телец»</h3>
+ <div style="font-size:24px">Цена акции: <b id="stP"></b> 💰 <span id="stChg" class="muted"></span></div>
+ <canvas id="stc" width="860" height="220" style="width:100%;border-radius:8px;background:#0005"></canvas>
+ <div id="stPos" class="muted"></div>
+ <button class="btn" onclick="stBuy()">Купить 10 акций</button>
+ <button class="btn alt" onclick="stSell()">Продать всё</button>
+ <div id="log"></div>
+ <div class="muted">Курс меняется каждые 1.2 секунды. Купили дешевле — продали дороже. Курс может и падать!</div></div>`;
+ ST.timer=setInterval(stTick,1200);stTick();
+}
+function stTick(){
+ ST.price=Math.max(5,ST.price*(1+(Math.random()-0.48)*0.07));
+ ST.hist.push(ST.price);if(ST.hist.length>120)ST.hist.shift();
+ const c=$('stc');if(!c)return;
+ const x=c.getContext('2d');
+ const min=Math.min(...ST.hist),max=Math.max(...ST.hist);
+ x.clearRect(0,0,860,220);
+ x.strokeStyle='#1e4030';for(let i=1;i<5;i++){x.beginPath();x.moveTo(0,i*44);x.lineTo(860,i*44);x.stroke()}
+ x.beginPath();
+ ST.hist.forEach((p,i)=>{const X=i/(ST.hist.length-1)*860,Y=210-(p-min)/((max-min)||1)*190;
+  i?x.lineTo(X,Y):x.moveTo(X,Y)});
+ x.strokeStyle=ST.price>=ST.hist[0]?'#3fae62':'#d4483a';x.lineWidth=2;x.stroke();
+ $('stP').textContent=ST.price.toFixed(2);
+ const ch=((ST.price/ST.hist[0]-1)*100).toFixed(1);
+ $('stChg').textContent=`(${ch>0?'+':''}${ch}% за сессию)`;
+ stPos();
+}
+function stPos(){
+ $('stPos').innerHTML=ST.shares
+  ?`У вас ${ST.shares} акций · куплено на ${fmt(ST.inv)} 💰 · сейчас стоят ${fmt(ST.shares*ST.price)} 💰 · P/L: <b style="color:${ST.shares*ST.price>=ST.inv?'#3fae62':'#d4483a'}">${(ST.shares*ST.price-ST.inv>=0?'+':'')+fmt(ST.shares*ST.price-ST.inv)}</b>`
+  :'Акций нет — можно купить';
+}
+function stBuy(){
+ const cost=10*ST.price;
+ if(S.bal<cost){log('Не хватает фишек');return}
+ S.bal-=cost;ST.inv+=cost;ST.shares+=10;save();stTick();log(`Куплено 10 акций по ${ST.price.toFixed(2)}`);
+}
+function stSell(){
+ if(!ST.shares){log('Акций нет');return}
+ const gain=ST.shares*ST.price,pl=gain-ST.inv;
+ win(gain);
+ log(pl>=0?`Продано за ${fmt(gain)} — прибыль +${fmt(pl)}! 🎉`:`Продано за ${fmt(gain)} — убыток ${fmt(pl)}`);
+ ST.shares=0;ST.inv=0;save();stTick();
+}
+
+// ---------- кликер ----------
+let CK={};
+function openClicker(){
+ G.innerHTML=`<div class="panel" style="text-align:center">
+ <h2>🖱️ Кликер</h2>
+ <div class="coinWrap" id="coinWrap"><div class="coin" onclick="doClick(event)">🪙</div></div>
+ <div class="muted">Сила клика: <b id="ckP"></b> · автоклик: <b id="ckA"></b>/сек · всего кликов: <b id="ckC"></b></div>
+ <button class="btn" id="ckBP" onclick="buyPower()">💪 Сила +1 — <span id="ckPC"></span></button>
+ <button class="btn alt" id="ckBA" onclick="buyAuto()">🤖 Автоклик +1/сек — <span id="ckAC"></span></button>
+ </div>`;
+ updClicker();
+}
+const powCost=()=>Math.round(80*Math.pow(2,S.power-1));
+const autoCost=()=>Math.round(250*Math.pow(2,S.auto));
+function updClicker(){
+ if(!$('ckP'))return;
+ $('ckP').textContent=S.power;$('ckA').textContent=S.auto;$('ckC').textContent=fmt(S.clicks||0);
+ $('ckPC').textContent=fmt(powCost())+' 💰';$('ckAC').textContent=fmt(autoCost())+' 💰';
+ $('ckBP').disabled=S.bal<powCost();$('ckBA').disabled=S.bal<autoCost();
+}
+function doClick(e){
+ S.bal+=S.power;S.clicks=(S.clicks||0)+1;if(S.bal>S.rec)S.rec=S.bal;save();
+ const w=$('coinWrap'),f=document.createElement('span');
+ f.className='fly';f.textContent='+'+S.power;
+ const r=w.getBoundingClientRect();
+ f.style.left=((e.clientX||r.left+r.width/2)-r.left-10)+'px';
+ f.style.top=((e.clientY||r.top+r.height/2)-r.top-20)+'px';
+ w.appendChild(f);setTimeout(()=>f.remove(),800);updClicker();
+}
+function buyPower(){if(S.bal<powCost())return;S.bal-=powCost();S.power++;save();updClicker()}
+function buyAuto(){if(S.bal<autoCost())return;S.bal-=autoCost();S.auto++;save();updClicker()}
+setInterval(()=>{if(S.auto>0){S.bal+=S.auto;if(S.bal>S.rec)S.rec=S.bal;
+ if($('hChips')){$('hChips').textContent=fmt(S.bal);$('hRec').textContent=fmt(S.rec)}save()}},1000);
+
+// ---------- кейсы ----------
+const ITEMS={car:['🚗','Машина',1000000],jun:['🎉','Джун-джун',500000],house:['🏠','Дом',200000],poop:['💩','Говно',1]};
+const FISH_CASES=[
+ {ic:'🥉',name:'Бронзовый кейс',price:100,pool:[[10,30],[25,25],[50,20],[100,15],[250,7],[500,3]]},
+ {ic:'🥈',name:'Серебряный кейс',price:500,pool:[[50,30],[100,25],[250,20],[500,15],[1000,7],[2500,3]]},
+ {ic:'🥇',name:'Золотой кейс',price:2000,pool:[[100,30],[500,30],[1000,20],[2000,15],[5000,4],[20000,1]]},
+];
+const MONEY_CASE={name:'💼 Кейс МЕЧЕЧИНЫ',price:150000,
+ pool:[[1,54,'poop'],[200000,34,'house'],[500000,10,'jun'],[1000000,2,'car']]};
+let CS={};
+function wpick(pool){let t=0;pool.forEach(p=>t+=p[1]);let r=Math.random()*t;
+ for(const p of pool){r-=p[1];if(r<0)return p}return pool[0]}
+function openCases(){
+ CS.spinning=false;
+ G.innerHTML=`<h2>🎁 Кейсы</h2>
+ <div class="cards">${FISH_CASES.map((c,i)=>
+  `<div class="gcard casecard"><div class="big">${c.ic}</div><h3>${c.name}</h3><p>Призы от ${c.pool[0][0]} до ${c.pool[c.pool.length-1][0]} фишек</p><button class="btn" onclick="startCase(${i})">Открыть — ${fmt(c.price)} 💰</button></div>`).join('')}
+ <div class="gcard casecard"><div class="big">💼</div><h3>${MONEY_CASE.name}</h3><p>Машина $1M · Джун-джун $500K · Дом $200K · Говно $1</p><button class="btn" onclick="startMoneyCase()">Открыть — $${fmt(MONEY_CASE.price)}</button></div>
+ </div><div class="panel" style="display:${CS.show?'block':'none'}">
+ <div class="tapeBox" id="tapeBox"><div class="shadeL"></div><div class="shadeR"></div><div class="marker"></div><div class="tape" id="tape"></div></div>
+ <div id="log"></div></div>
+ <div class="panel muted">Из кейса МЕЧЕЧИНЫ машина, дом и джун-джун попадают в инвентарь — их можно продать в разделе «Подарки» или подарить другу. Говно — просто $1 на счет 😄</div>`;
+}
+function startCase(i){
+ if(CS.spinning)return;const c=FISH_CASES[i];
+ if(S.bal<c.price){log('Не хватает фишек');return}
+ S.bal-=c.price;save();runTape(c.pool,false,c.price);
+}
+function startMoneyCase(){
+ if(CS.spinning)return;
+ if(S.usd<MONEY_CASE.price){log(`Не хватает долларов: нужно $${fmt(MONEY_CASE.price)}, у вас $${fmt(S.usd)}`);return}
+ S.usd-=MONEY_CASE.price;save();runTape(MONEY_CASE.pool,true,MONEY_CASE.price);
+}
+function runTape(pool,money,price){
+ CS.spinning=true;$('log').textContent='';
+ const W=$('tapeBox').clientWidth||600;
+ const N=60,WIN=48,step=124;
+ const cells=[];for(let i=0;i<N;i++)cells.push(wpick(pool));cells[WIN]=wpick(pool);
+ const prize=cells[WIN];
+ $('tape').innerHTML=cells.map(p=>{
+  if(money&&p[2])return `<div class="cellT">${ITEMS[p[2]][0]}<small>$${fmt(p[0])}</small></div>`;
+  return `<div class="cellT">💰<small>${fmt(p[0])}</small></div>`;}).join('');
+ const st=$('tape');
+ st.style.transition='none';st.style.transform='translateX(0)';
+ requestAnimationFrame(()=>requestAnimationFrame(()=>{
+  const off=WIN*step+60-W/2;
+  st.style.transition='transform 4s cubic-bezier(.12,.75,.15,1)';
+  st.style.transform=`translateX(${-off}px)`;
+ }));
+ setTimeout(()=>{
+  CS.spinning=false;
+  if(money&&prize[2]){
+   S.items.push(prize[2]);
+   log(`${ITEMS[prize[2]][0]} ${ITEMS[prize[2]][1]}! Предмет в инвентаре — продайте или подарите его в разделе «Подарки» 🎉`);
+  }else{
+   win(prize[0]);
+   log(`🎉 Выигрыш +${fmt(prize[0])} фишек!`);
+  }
+  save();
+ },4150);
+}
+
+// ---------- обменник ----------
+function openExchange(){
+ G.innerHTML=`<h2>💱 Обменник</h2><div class="sub">Курс: 1 фишка = $100</div>
+ <div class="panel"><h3 style="color:#c9a227;margin:0 0 8px">Фишки → Доллары</h3>
+ <input type="number" id="ex1" min="1" placeholder="Фишки" oninput="exCalc1()">
+ <button class="btn" onclick="exAll1()">Обменять все</button>
+ <div class="muted" style="margin-top:8px">Получите: $<b id="exR1">0</b></div>
+ <button class="btn" onclick="exGo1()">Обменять</button></div>
+ <div class="panel"><h3 style="color:#c9a227;margin:0 0 8px">Доллары → Фишки</h3>
+ <input type="number" id="ex2" min="100" placeholder="Доллары (кратно 100)" oninput="exCalc2()">
+ <button class="btn" onclick="exAll2()">Обменять все</button>
+ <div class="muted" style="margin-top:8px">Получите: <b id="exR2">0</b> фишек</div>
+ <button class="btn" onclick="exGo2()">Обменять</button></div><div id="log"></div>`;
+ exCalc1();exCalc2();
+}
+function exCalc1(){const v=Math.max(0,+$('ex1').value||0);$('exR1').textContent=fmt(v*100)}
+function exCalc2(){const v=Math.max(0,+$('ex2').value||0);$('exR2').textContent=fmt(Math.floor(v/100))}
+function exAll1(){$('ex1').value=Math.floor(S.bal);exCalc1()}
+function exAll2(){$('ex2').value=Math.floor(S.usd);exCalc2()}
+function exGo1(){
+ const v=Math.max(0,Math.floor(+$('ex1').value||0));
+ if(!v){log('Введите количество фишек');return}
+ if(v>S.bal){log('Недостаточно фишек');return}
+ S.bal-=v;S.usd+=v*100;save();log(`Обменяно ${fmt(v)} фишек на $${fmt(v*100)}`);exCalc1();
+}
+function exGo2(){
+ const v=Math.max(0,Math.floor(+$('ex2').value||0));
+ if(!v){log('Введите сумму в долларах');return}
+ if(v>S.usd){log('Недостаточно долларов');return}
+ const c=Math.floor(v/100);if(!c){log('Минимум $100 для обмена');return}
+ S.usd-=v;S.bal+=c;save();log(`Обменяно $${fmt(v)} на ${fmt(c)} фишек`);exCalc2();
+}
+
+// ---------- подарки ----------
+let GF={tab:'send'};
+function openGifts(){
+ G.innerHTML=`<h2>🎁 Подарки</h2>
+ <div><span class="tab ${GF.tab==='send'?'on':''}" onclick="GF.tab='send';openGifts()">Отправить</span><span class="tab ${GF.tab==='get'?'on':''}" onclick="GF.tab='get';openGifts()">Получить и инвентарь</span></div>
+ <div class="panel" id="gfBody"></div><div id="log"></div>`;
+ renderGiftTab();
+}
+function uniqItems(){const m={};S.items.forEach(i=>m[i]=(m[i]||0)+1);return Object.keys(m).map(k=>[k,m[k]])}
+function renderGiftTab(){
+ if(GF.tab==='send'){
+  const its=uniqItems();
+  $('gfBody').innerHTML=`<h3 style="color:#c9a227;margin-top:0">Отправить подарок</h3>
+  <div class="muted" style="margin-bottom:10px">Подарок превращается в код. Передайте код другу — он введёт его во вкладке «Получить» и заберёт приз. Код работает на любом устройстве!</div>
+  <div style="margin:8px 0">Кому: <input type="text" id="gTo" placeholder="Ник получателя" maxlength="16"></div>
+  <div style="margin:8px 0">Что дарим:
+   <select id="gType" onchange="renderGiftTab()">
+    <option value="chips">Фишки</option><option value="usd">Доллары</option>
+    <option value="item" ${its.length?'':'disabled'}>Предмет из инвентаря</option>
+   </select></div>
+  <div id="gVal" style="margin:8px 0"></div>
+  <button class="btn" onclick="makeGift()">🎁 Создать подарок</button>
+  <div id="gOut" style="margin-top:10px"></div>
+  ${S.gOut.length?`<h4 style="color:#c9a227">Отправленные (последние 10)</h4>`+S.gOut.map(g=>
+   `<div class="itemrow"><span>${g.desc}</span><span class="muted">для ${g.to}</span></div>`).join(''):''}`;
+  renderGiftVal();
+ }else{
+  const its=uniqItems();
+  $('gfBody').innerHTML=`<h3 style="color:#c9a227;margin-top:0">Получить подарок</h3>
+  <input type="text" id="gCode" placeholder="ALCS-XXXX-XXXX..." style="width:100%;max-width:440px">
+  <br><button class="btn" onclick="redeemGift()" style="margin-top:10px">✅ Получить</button>
+  ${its.length?`<h4 style="color:#c9a227">Инвентарь</h4>`+its.map(([id,n])=>
+   `<div class="itemrow inv"><span>${ITEMS[id][0]} ${ITEMS[id][1]}${n>1?' ×'+n:''}</span>
+   <span class="muted">стоимость $${fmt(ITEMS[id][2])}</span>
+   <button class="btn alt" onclick="sellItem('${id}')">Продать за $${fmt(ITEMS[id][2])}</button></div>`).join('')
+  :`<div class="muted" style="margin-top:14px">Инвентарь пуст. Предметы попадают сюда из кейса МЕЧЕЧИНЫ — машину, дом и джун-джун можно продать или подарить.</div>`}
+  ${S.gIn.length?`<h4 style="color:#c9a227">Полученные (последние 10)</h4>`+S.gIn.map(g=>
+   `<div class="itemrow"><span>📩 ${g.desc}</span><span class="muted">от ${g.from}</span></div>`).join(''):''}`;
+ }
+}
+function renderGiftVal(){
+ const t=$('gType').value,box=$('gVal');if(!box)return;
+ if(t==='chips')box.innerHTML=`Сколько фишек: <input type="number" id="gAmt" min="1" placeholder="Фишки"> <button class="btn alt" onclick="document.getElementById('gAmt').value=Math.floor(S.bal)">Все</button>`;
+ else if(t==='usd')box.innerHTML=`Сколько долларов: <input type="number" id="gAmt" min="1" placeholder="Доллары"> <button class="btn alt" onclick="document.getElementById('gAmt').value=Math.floor(S.usd)">Все</button>`;
+ else{const its=uniqItems();
+  box.innerHTML=`Какой предмет: <select id="gItem">${its.map(([id,n])=>`<option value="${id}">${ITEMS[id][0]} ${ITEMS[id][1]} ×${n} ($${fmt(ITEMS[id][2])})</option>`).join('')}</select>`;}
+}
+function makeGift(){
+ const to=$('gTo').value.trim()||'другу',t=$('gType').value;
+ let obj;
+ if(t==='chips'){const v=Math.floor(+$('gAmt').value||0);
+  if(!v){log('Введите количество фишек');return}
+  if(v>S.bal){log('Недостаточно фишек');return}
+  S.bal-=v;obj={a:'gift',t:'chips',v,from:S.name};}
+ else if(t==='usd'){const v=Math.floor(+$('gAmt').value||0);
+  if(!v){log('Введите сумму долларов');return}
+  if(v>S.usd){log('Недостаточно долларов');return}
+  S.usd-=v;obj={a:'gift',t:'usd',v,from:S.name};}
+ else{const id=$('gItem').value;const ix=S.items.indexOf(id);
+  if(ix<0){log('Предмет не найден');return}
+  S.items.splice(ix,1);obj={a:'gift',t:'item',v:id,from:S.name};}
+ save();
+ const b=btoa(unescape(encodeURIComponent(JSON.stringify(obj))));
+ const code='ALCS-'+(b.match(/.{1,4}/g)||[b]).join('-');
+ const desc=t==='chips'?`${fmt(obj.v)} фишек`:t==='usd'?`$${fmt(obj.v)}`:`${ITEMS[obj.v][0]} ${ITEMS[obj.v][1]}`;
+ S.gOut.unshift({to,desc});S.gOut=S.gOut.slice(0,10);save();
+ $('gOut').innerHTML=`<div class="muted">Подарок для <b>${to}</b> готов — передайте этот код:</div>
+ <div class="gcode" id="gCodeTxt">${code}</div>
+ <button class="btn alt" onclick="copyCode()">📋 Скопировать код</button>`;
+ renderHeader();
+}
+function copyCode(){
+ const t=$('gCodeTxt');t.contentEditable='true';t.select&&t.select();
+ try{const r=document.createRange();r.selectNodeContents(t);
+  const s=getSelection();s.removeAllRanges();s.addRange(r);document.execCommand('copy');
+  log('Код скопирован!');}catch(e){log('Выделите код и скопируйте вручную')}
+ t.contentEditable='false';
+}
+function redeemGift(){
+ const raw=$('gCode').value.trim();
+ if(!raw){log('Введите код подарка');return}
+ const b=raw.replace(/^ALCS-/,'').replace(/-/g,'');
+ let o;
+ try{o=JSON.parse(decodeURIComponent(escape(atob(b))))}catch(e){log('Неверный код подарка 😕');return}
+ if(!o||o.a!=='gift'){log('Неверный код подарка 😕');return}
+ if(S.redeemed.includes(raw)){log('Этот подарок уже получен!');return}
+ let desc;
+ if(o.t==='chips'){win(o.v);desc=`${fmt(o.v)} фишек`}
+ else if(o.t==='usd'){S.usd+=o.v;desc=`$${fmt(o.v)}`}
+ else{if(!ITEMS[o.v]){log('Неверный код подарка 😕');return}
+  S.items.push(o.v);desc=`${ITEMS[o.v][0]} ${ITEMS[o.v][1]}`}
+ S.redeemed.push(raw);S.gIn.unshift({from:o.from||'неизвестный',desc});S.gIn=S.gIn.slice(0,10);
+ save();log(`Подарок получен: ${desc} от ${o.from||'неизвестного'}! 🎉`);
+}
+function sellItem(id){
+ const ix=S.items.indexOf(id);if(ix<0)return;
+ S.items.splice(ix,1);S.usd+=ITEMS[id][2];save();
+ log(`Продано: ${ITEMS[id][1]} за $${fmt(ITEMS[id][2])}`);renderGiftTab();
+}
+
+// ---------- старт ----------
+const VIEW={slots:openSlots,roul:openR,black:openBJ,dice:openDice,poker:openPK,stock:openST,
+ clicker:openClicker,cases:openCases,exchange:openExchange,gifts:openGifts};
+const G=$('view');
+load();renderHeader();
+if(S.name){buildLobby();goLobby()}
+</script>
+</body>
+</html>
